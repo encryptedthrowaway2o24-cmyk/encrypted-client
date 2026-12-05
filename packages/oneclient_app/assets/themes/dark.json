@@ -1,0 +1,15 @@
+{
+  "name": "Graphite Dark",
+  "radius_scale": 1.2,
+  "colors": {
+    "light": false,
+    "page": "#1E1E1E",
+    "page_elevated": "#252526",
+    "card": "#2C2C2E",
+    "component": "#3A3A3C",
+    "border": "#FFFFFF1A",
+    "text": "#F5F5F7",
+    "text_secondary": "#98989D",
+    "accent": "#0A84FF"
+  }
+}

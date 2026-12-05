@@ -1,0 +1,40 @@
+name: Build Encrypted Client (Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Build release binary
+        run: cargo build --release -p oneclient_app
+
+      - name: Stage Visual C++ runtime
+        run: python distribution/windows/bundle-crt.py --arch x64
+
+      - name: Install cargo-packager
+        run: cargo install cargo-packager --version 0.11.8 --locked
+
+      - name: Build installer
+        run: cargo packager --release -p oneclient_app --formats nsis --verbose
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-client-windows-x64
+          path: target/release/*-setup.exe
+          if-no-files-found: error

@@ -1,0 +1,15 @@
+{
+  "name": "Graphite Light",
+  "radius_scale": 1.2,
+  "colors": {
+    "light": true,
+    "page": "#F5F5F7",
+    "page_elevated": "#FBFBFD",
+    "card": "#FFFFFF",
+    "component": "#F2F2F4",
+    "border": "#0000001A",
+    "text": "#1D1D1F",
+    "text_secondary": "#6E6E73",
+    "accent": "#007AFF"
+  }
+}
